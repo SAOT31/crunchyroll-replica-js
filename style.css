@@ -1,0 +1,94 @@
+/* Variables to save colors and avoid repeating code */
+:root {
+    --crunchy-orange: #f47521; 
+    --crunchy-black: #000000;
+    --text-white: #ffffff;
+}
+
+/* Basic configuration of the page body */
+body {
+    background-color: var(--crunchy-black);
+    color: var(--text-white);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* Useful classes to force colors */
+.bg-black { background-color: var(--crunchy-black) !important; }
+.text-warning { color: var(--crunchy-orange) !important; }
+.text-light-gray { color: #cccccc !important; }
+
+/* Styles for my custom orange button */
+.btn-crunchy {
+    background-color: var(--crunchy-orange);
+    color: black;
+    font-weight: 700;
+    border: none;
+    transition: transform 0.2s;
+}
+/* Effect when hovering the mouse over the button */
+.btn-crunchy:hover { 
+    background-color: #ff9e5e; 
+    transform: scale(1.02); 
+}
+
+/* Background image of the landing page */
+.hero-bg {
+    height: 100vh;
+    width: 100%;
+    /* I put a transparent black filter over the image so the text is readable */
+    background: radial-gradient(circle, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.9) 100%),
+                url('https://static.crunchyroll.com/cr-acquisition/assets/img/start/hero/us-global/background-desktop.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Adjustments for the anime card images */
+.anime-card img {
+    height: 320px;
+    object-fit: cover;
+    width: 100%;
+    border-radius: 4px;
+    transition: transform 0.3s;
+}
+/* Smooth zoom effect on images */
+.anime-card:hover img { transform: scale(1.05); }
+
+/* Styles for round profile pictures */
+.profile-avatar {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 3px solid transparent;
+    transition: border-color 0.3s;
+}
+.profile-item:hover .profile-avatar {
+    border-color: var(--crunchy-orange);
+    cursor: pointer;
+}
+
+/* Class to hide elements */
+.d-none { display: none !important; }
+
+/* New styles required by the workshop */
+
+/* Red text for validation errors */
+.text-error {
+    color: #ff4444;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: none;
+    text-align: left;
+}
+/* Red border on input when there is an error */
+.is-invalid {
+    border-color: #ff4444 !important;
+}
+
+/* Style for the activated favorite icon */
+.fa-bookmark {
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.fa-bookmark.active {
+    color: var(--crunchy-orange) !important;
+}
